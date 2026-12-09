@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flask + SQLite Starter</title>
+</head>
+<body>
+  <h1>Notes</h1>
+  <form method="POST">
+    <input type="text" name="title" placeholder="Enter a note..." required />
+    <button type="submit">Save</button>
+  </form>
+  <ul>
+    {% for note in notes %}
+      <li>
+        {{ note.title }}
+        <form method="POST" action="{{ url_for('delete_note', note_id=note.id) }}" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No notes yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
